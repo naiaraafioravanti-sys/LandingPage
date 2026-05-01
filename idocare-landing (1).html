@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IdoCare – Adote um Idoso</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #6B21A8;
+    --purple-mid: #7C3AED;
+    --accent: #A855F7;
+    --pink: #EC4899;
+    --cream: #FDF8F0;
+    --dark: #0F0720;
+    --dark2: #1a0a35;
+    --text: #1C1C2E;
+    --text-soft: #6B7280;
+    --white: #FFFFFF;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 60px;
+    background: rgba(15, 7, 32, 0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(168,85,247,0.15);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo .dot {
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, var(--purple-mid), var(--pink));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo .dot svg { width: 16px; height: 16px; fill: white; }
+  .nav-links { display: flex; gap: 36px; }
+  .nav-links a {
+    color: rgba(255,255,255,0.65); text-decoration: none;
+    font-size: 14px; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    padding: 10px 22px;
+    background: linear-gradient(135deg, var(--purple-mid), var(--accent));
+    color: white; border: none; border-radius: 100px;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: opacity 0.2s, transform 0.2s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--dark);
+    position: relative;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(124,58,237,0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 70%, rgba(236,72,153,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 30% 50% at 10% 80%, rgba(107,33,168,0.15) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(168,85,247,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(168,85,247,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-badge {
+    position: relative; z-index: 1;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 16px;
+    background: rgba(168,85,247,0.15);
+    border: 1px solid rgba(168,85,247,0.3);
+    border-radius: 100px;
+    font-size: 12px; font-weight: 600;
+    color: #C084FC;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: #C084FC; border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  .hero h1 {
+    position: relative; z-index: 1;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 8vw, 96px);
+    line-height: 1.0;
+    color: var(--white);
+    max-width: 900px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero h1 em {
+    font-style: italic;
+    background: linear-gradient(135deg, #C084FC, #EC4899);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    position: relative; z-index: 1;
+    font-size: clamp(16px, 2vw, 20px);
+    color: rgba(255,255,255,0.55);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-top: 24px;
+    font-weight: 300;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-actions {
+    position: relative; z-index: 1;
+    display: flex; gap: 16px; flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 44px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .btn-hero {
+    padding: 16px 36px;
+    background: linear-gradient(135deg, var(--purple-mid), var(--accent));
+    color: white; border: none; border-radius: 100px;
+    font-size: 16px; font-weight: 600; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    box-shadow: 0 0 40px rgba(124,58,237,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+  }
+  .btn-hero:hover { transform: translateY(-2px); box-shadow: 0 0 60px rgba(124,58,237,0.6); }
+  .btn-hero-ghost {
+    padding: 16px 36px;
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 100px;
+    font-size: 16px; font-weight: 500; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s, border-color 0.2s;
+    text-decoration: none;
+  }
+  .btn-hero-ghost:hover { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.4); }
+
+  .hero-stats {
+    position: relative; z-index: 1;
+    display: flex; gap: 48px; flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 72px;
+    padding-top: 48px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700;
+    color: var(--white);
+    background: linear-gradient(135deg, #C084FC, #EC4899);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-label { font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 4px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 100px 24px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.1;
+    color: var(--text);
+    max-width: 640px;
+  }
+  .section-title em {
+    font-style: italic; color: var(--purple-mid);
+  }
+
+  /* ── PROBLEMA ── */
+  .problema-section {
+    background: var(--dark2);
+    color: var(--white);
+  }
+  .problema-section .section-title { color: var(--white); }
+  .problema-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center;
+    margin-top: 60px;
+  }
+  .problema-text p {
+    font-size: 17px; line-height: 1.8;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+  .problema-cards { display: flex; flex-direction: column; gap: 16px; }
+  .prob-card {
+    padding: 20px 24px;
+    background: rgba(168,85,247,0.08);
+    border: 1px solid rgba(168,85,247,0.2);
+    border-radius: 16px;
+    display: flex; align-items: flex-start; gap: 16px;
+  }
+  .prob-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: linear-gradient(135deg, rgba(124,58,237,0.3), rgba(236,72,153,0.2));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .prob-card h4 { font-size: 15px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+  .prob-card p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+  /* ── SOLUÇÃO ── */
+  .solucao-section { background: var(--cream); }
+  .solucao-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center;
+    margin-top: 60px;
+  }
+  .solucao-text p {
+    font-size: 17px; line-height: 1.8;
+    color: var(--text-soft);
+    margin-bottom: 20px;
+  }
+  .ods-tags { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+  .ods-tag {
+    padding: 8px 16px;
+    border-radius: 100px;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+  .ods-green { background: rgba(16,185,129,0.12); color: #059669; border: 1px solid rgba(16,185,129,0.3); }
+  .ods-pink { background: rgba(236,72,153,0.1); color: #DB2777; border: 1px solid rgba(236,72,153,0.25); }
+
+  .phone-mockup {
+    width: 280px; margin: 0 auto;
+    background: var(--dark);
+    border-radius: 40px;
+    padding: 20px 16px;
+    box-shadow:
+      0 0 0 8px #0d0018,
+      0 0 0 10px #2a0a4a,
+      0 40px 80px rgba(0,0,0,0.4);
+    position: relative;
+  }
+  .phone-screen {
+    background: #F8F7FC;
+    border-radius: 26px;
+    overflow: hidden;
+    height: 460px;
+  }
+  .phone-inner {
+    padding: 20px 16px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .phone-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #E5E7EB;
+  }
+  .phone-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px; color: var(--purple);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .phone-logo-dot {
+    width: 20px; height: 20px;
+    background: var(--purple);
+    border-radius: 50%;
+  }
+  .phone-card {
+    background: white;
+    border-radius: 14px;
+    padding: 14px;
+    border: 1px solid #E5E7EB;
+    box-shadow: 0 2px 8px rgba(107,33,168,0.06);
+    display: flex; gap: 12px; align-items: center;
+  }
+  .phone-avatar {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, #EDE9FE, #FDF2F8);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .phone-card-name { font-size: 13px; font-weight: 600; color: var(--text); }
+  .phone-card-age { font-size: 11px; color: var(--text-soft); margin-bottom: 4px; }
+  .phone-tag {
+    display: inline-block;
+    padding: 2px 8px; border-radius: 100px;
+    font-size: 10px; font-weight: 600;
+  }
+  .tag-red { background: #FEE2E2; color: #DC2626; }
+  .tag-blue { background: #DBEAFE; color: #1D4ED8; }
+  .tag-purple { background: #EDE9FE; color: #7C3AED; }
+  .tag-green { background: #D1FAE5; color: #059669; }
+
+  /* ── COMO FUNCIONA ── */
+  .como-section {
+    background: linear-gradient(160deg, #0F0720 0%, #1a0a35 100%);
+    color: white;
+  }
+  .como-section .section-title { color: white; }
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 64px;
+    position: relative;
+  }
+  .step {
+    padding: 40px 28px;
+    background: rgba(168,85,247,0.05);
+    border: 1px solid rgba(168,85,247,0.12);
+    position: relative;
+    transition: background 0.3s;
+  }
+  .step:first-child { border-radius: 20px 0 0 20px; }
+  .step:last-child { border-radius: 0 20px 20px 0; }
+  .step:hover { background: rgba(168,85,247,0.12); }
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px; font-weight: 900;
+    color: rgba(168,85,247,0.15);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .step-icon {
+    font-size: 28px; margin-bottom: 16px;
+    display: block;
+  }
+  .step h3 {
+    font-size: 16px; font-weight: 700;
+    color: white; margin-bottom: 10px;
+  }
+  .step p {
+    font-size: 13px; color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+  }
+  .step-line {
+    position: absolute; top: 50px; right: -1px;
+    width: 1px; height: 60px;
+    background: linear-gradient(180deg, transparent, rgba(168,85,247,0.4), transparent);
+  }
+
+  /* ── IMPACTO ── */
+  .impacto-section { background: white; }
+  .impact-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+  .impact-card {
+    padding: 36px;
+    border-radius: 20px;
+    position: relative; overflow: hidden;
+  }
+  .impact-card-1 { background: linear-gradient(135deg, #0F0720, #1a0a35); }
+  .impact-card-2 { background: linear-gradient(135deg, var(--purple), var(--accent)); }
+  .impact-card-3 { background: linear-gradient(135deg, #EC4899, #F43F5E); }
+  .impact-card-4 { background: linear-gradient(135deg, #059669, #10B981); }
+  .impact-card::before {
+    content: '';
+    position: absolute; top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .impact-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px; font-weight: 900;
+    color: white; line-height: 1;
+    margin-bottom: 8px;
+  }
+  .impact-desc {
+    font-size: 15px; color: rgba(255,255,255,0.75);
+    line-height: 1.5;
+  }
+
+  /* ── POR QUE ── */
+  .porque-section { background: var(--cream); }
+  .porque-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 56px;
+  }
+  .porque-card {
+    padding: 36px 28px;
+    background: white;
+    border-radius: 20px;
+    border: 1px solid #E5E7EB;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .porque-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(107,33,168,0.1);
+  }
+  .porque-emoji { font-size: 36px; margin-bottom: 20px; display: block; }
+  .porque-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; margin-bottom: 12px; color: var(--text);
+  }
+  .porque-card p { font-size: 14px; color: var(--text-soft); line-height: 1.7; }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: linear-gradient(135deg, var(--purple), #4C1D95);
+    text-align: center;
+    padding: 120px 24px;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 80% at 50% 50%, rgba(236,72,153,0.2), transparent);
+  }
+  .cta-section .section-label { color: rgba(255,255,255,0.6); }
+  .cta-section .section-title {
+    color: white; margin: 0 auto 28px;
+    text-align: center; max-width: 600px;
+  }
+  .cta-section p {
+    color: rgba(255,255,255,0.65);
+    font-size: 17px; max-width: 480px;
+    margin: 0 auto 48px;
+    line-height: 1.7;
+    position: relative; z-index: 1;
+  }
+  .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+  .btn-white {
+    padding: 16px 36px;
+    background: white;
+    color: var(--purple);
+    border: none; border-radius: 100px;
+    font-size: 16px; font-weight: 700; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: transform 0.2s;
+    text-decoration: none;
+  }
+  .btn-white:hover { transform: translateY(-2px); }
+  .btn-outline-white {
+    padding: 16px 36px;
+    background: transparent;
+    color: white;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 100px;
+    font-size: 16px; font-weight: 500; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s;
+    text-decoration: none;
+  }
+  .btn-outline-white:hover { background: rgba(255,255,255,0.1); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 60px 24px;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; color: white;
+    margin-bottom: 16px;
+  }
+  .footer-logo span {
+    background: linear-gradient(135deg, #C084FC, #EC4899);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  footer p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 8px;
+  }
+  .footer-ods {
+    display: flex; gap: 12px; justify-content: center;
+    margin-top: 28px;
+  }
+  .ods-badge {
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 11px; font-weight: 700;
+  }
+  .ods-3 { background: #4C9A2A; color: white; }
+  .ods-10 { background: #DD1367; color: white; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .problema-grid, .solucao-grid { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: 1fr 1fr; }
+    .step:first-child { border-radius: 20px 0 0 0; }
+    .step:last-child { border-radius: 0 0 20px 0; }
+    .porque-grid { grid-template-columns: 1fr; }
+    .impact-grid { grid-template-columns: 1fr; }
+    .phone-mockup { display: none; }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1; transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="dot">
+      <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </div>
+    IdoCare
+  </a>
+  <div class="nav-links">
+    <a href="#problema">O Problema</a>
+    <a href="#solucao">A Solução</a>
+    <a href="#como">Como Funciona</a>
+    <a href="#impacto">Impacto</a>
+  </div>
+  <a href="#cta" class="nav-cta">Quero Ajudar</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-badge">Projeto UPX · UniFacens Sorocaba</div>
+
+  <h1>Cada idoso merece<br>ser <em>lembrado</em> e<br>amado.</h1>
+
+  <p class="hero-sub">O IdoCare conecta idosos de asilos a pessoas que querem ajudar — de forma simples, transparente e com impacto real.</p>
+
+  <div class="hero-actions">
+    <a href="#como" class="btn-hero">💜 Conhecer o App</a>
+    <a href="#problema" class="btn-hero-ghost">Entender o Problema</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">114 mil</div>
+      <div class="stat-label">Idosos em Sorocaba</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">~50</div>
+      <div class="stat-label">Instituições na cidade</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">+2000</div>
+      <div class="stat-label">Idosos em asilos</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">0</div>
+      <div class="stat-label">Plataformas como esta</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section class="problema-section" id="problema">
+  <div class="container">
+    <div class="section-label">O Problema</div>
+    <h2 class="section-title">Um abismo entre quem precisa e quem quer <em>ajudar</em>.</h2>
+    <div class="problema-grid reveal">
+      <div class="problema-text">
+        <p>Muitos asilos enfrentam dificuldades para atender todas as necessidades dos idosos. Ao mesmo tempo, muitas pessoas desejam ajudar, mas não sabem exatamente do que eles precisam.</p>
+        <p>O etarismo — o preconceito baseado na idade — agrava ainda mais a situação, tornando os idosos invisíveis para grande parte da sociedade.</p>
+        <p>A ausência de sistemas organizados que mostrem as necessidades reais faz com que doações sejam desperdiçadas ou nunca cheguem a quem mais precisa.</p>
+      </div>
+      <div class="problema-cards">
+        <div class="prob-card">
+          <div class="prob-icon">🧓</div>
+          <div>
+            <h4>Etarismo silencioso</h4>
+            <p>Preconceito concreto com idosos que dificulta doações e visitas a asilos.</p>
+          </div>
+        </div>
+        <div class="prob-card">
+          <div class="prob-icon">🔍</div>
+          <div>
+            <h4>Difícil acesso à informação</h4>
+            <p>Quem quer ajudar não sabe o que os idosos precisam ou como entrar em contato.</p>
+          </div>
+        </div>
+        <div class="prob-card">
+          <div class="prob-icon">📦</div>
+          <div>
+            <h4>Doações desorganizadas</h4>
+            <p>Sem um sistema claro, necessidades reais ficam sem atendimento por meses.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUÇÃO -->
+<section class="solucao-section" id="solucao">
+  <div class="container">
+    <div class="section-label">A Solução</div>
+    <h2 class="section-title">Uma plataforma que <em>humaniza</em> a doação.</h2>
+    <div class="solucao-grid">
+      <div class="phone-mockup reveal">
+        <div class="phone-screen">
+          <div class="phone-inner">
+            <div class="phone-header">
+              <div class="phone-logo">
+                <div class="phone-logo-dot"></div>
+                IdoCare
+              </div>
+              <span style="font-size:11px;color:#9CA3AF;">Bem-vindo 👋</span>
+            </div>
+            <div style="font-size:11px;color:#6B7280;margin:4px 0 8px;">Idosos que precisam de você:</div>
+            <div class="phone-card">
+              <div class="phone-avatar">👵🏽</div>
+              <div>
+                <div class="phone-card-name">Dona Maria</div>
+                <div class="phone-card-age">78 anos</div>
+                <span class="phone-tag tag-blue">Alzheimer</span>
+                <span class="phone-tag tag-purple">Companhia</span>
+              </div>
+            </div>
+            <div class="phone-card">
+              <div class="phone-avatar">👴🏻</div>
+              <div>
+                <div class="phone-card-name">Seu João</div>
+                <div class="phone-card-age">82 anos</div>
+                <span class="phone-tag tag-red">Diabetes</span>
+                <span class="phone-tag tag-green">Cadeira</span>
+              </div>
+            </div>
+            <div class="phone-card">
+              <div class="phone-avatar">👵🏿</div>
+              <div>
+                <div class="phone-card-name">Dona Ana</div>
+                <div class="phone-card-age">75 anos</div>
+                <span class="phone-tag tag-blue">Depressão</span>
+                <span class="phone-tag tag-green">Artesanato</span>
+              </div>
+            </div>
+            <div style="text-align:center;margin-top:8px;">
+              <div style="background:linear-gradient(135deg,#7C3AED,#A855F7);color:white;border-radius:12px;padding:10px;font-size:12px;font-weight:600;cursor:pointer;">
+                💜 Adotar um idoso
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="solucao-text reveal">
+        <p>O IdoCare é uma plataforma digital que conecta os idosos de um asilo a pessoas dispostas a ajudar. Por meio do cadastro dos idosos e de suas necessidades, os usuários podem visualizar as demandas e escolher como contribuir.</p>
+        <p>Seja com doações de itens, dinheiro via PIX ou agendamento de visitas — tudo em poucos cliques, com total transparência sobre quem precisa e do quê.</p>
+        <div class="ods-tags">
+          <span class="ods-tag ods-green">🌿 ODS 3 · Saúde e Bem-Estar</span>
+          <span class="ods-tag ods-pink">🤝 ODS 10 · Redução das Desigualdades</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="como-section" id="como">
+  <div class="container">
+    <div class="section-label">Como Funciona</div>
+    <h2 class="section-title">Simples para você. <em>Transformador</em> para eles.</h2>
+    <div class="steps-grid reveal">
+      <div class="step">
+        <div class="step-num">01</div>
+        <span class="step-icon">📝</span>
+        <h3>Crie sua conta</h3>
+        <p>Cadastre-se em segundos com nome, e-mail e senha. Ou acesse anonimamente para explorar.</p>
+        <div class="step-line"></div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <span class="step-icon">🔎</span>
+        <h3>Conheça os idosos</h3>
+        <p>Veja os perfis dos idosos cadastrados, suas histórias, condições de saúde e necessidades reais.</p>
+        <div class="step-line"></div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <span class="step-icon">💜</span>
+        <h3>Escolha como ajudar</h3>
+        <p>Adote um idoso, doe itens específicos, contribua via PIX ou agende uma visita presencial.</p>
+        <div class="step-line"></div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <span class="step-icon">✨</span>
+        <h3>Gere impacto real</h3>
+        <p>Sua ação é registrada e confirmada. O asilo recebe a doação e o idoso tem sua necessidade atendida.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACTO -->
+<section class="impacto-section" id="impacto">
+  <div class="container">
+    <div class="section-label">Impacto Social</div>
+    <h2 class="section-title">Metas que <em>mudam vidas</em>.</h2>
+    <div class="impact-grid reveal">
+      <div class="impact-card impact-card-1">
+        <div class="impact-num">500+</div>
+        <div class="impact-desc">Usuários ativos na plataforma, formando uma rede de cuidado comunitário</div>
+      </div>
+      <div class="impact-card impact-card-2">
+        <div class="impact-num">50/mês</div>
+        <div class="impact-desc">Doações realizadas mensalmente para atender necessidades dos idosos</div>
+      </div>
+      <div class="impact-card impact-card-3">
+        <div class="impact-num">100%</div>
+        <div class="impact-desc">Das necessidades cadastradas tornadas visíveis e rastreáveis publicamente</div>
+      </div>
+      <div class="impact-card impact-card-4">
+        <div class="impact-num">↑ Vida</div>
+        <div class="impact-desc">Melhoria concreta na qualidade de vida dos idosos com acesso a itens essenciais</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUE APOIAR -->
+<section class="porque-section">
+  <div class="container">
+    <div class="section-label">Por Que Apoiar</div>
+    <h2 class="section-title">Porque <em>toda história</em> merece um final digno.</h2>
+    <div class="porque-grid reveal">
+      <div class="porque-card">
+        <span class="porque-emoji">🎯</span>
+        <h3>Necessidades Reais</h3>
+        <p>Diferente de doações genéricas, aqui você vê exatamente o que cada idoso precisa — desde medicamentos até companhia para uma tarde de artesanato.</p>
+      </div>
+      <div class="porque-card">
+        <span class="porque-emoji">🔗</span>
+        <h3>Conexão Direta</h3>
+        <p>O IdoCare elimina intermediários. Sua doação vai diretamente para o idoso que você escolheu ajudar, com confirmação e rastreamento.</p>
+      </div>
+      <div class="porque-card">
+        <span class="porque-emoji">🌱</span>
+        <h3>Impacto Escalável</h3>
+        <p>Começamos com um asilo em Sorocaba, mas o modelo pode se expandir para toda a cidade e além, multiplicando o impacto social.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="section-label">Comece Agora</div>
+    <h2 class="section-title" style="text-align:center;">Pronto para fazer a diferença?</h2>
+    <p>Acesse o protótipo do IdoCare, conheça os idosos cadastrados e escolha sua forma de ajudar. É simples, gratuito e transforma vidas.</p>
+    <div class="cta-buttons">
+      <a href="#" class="btn-white">💜 Acessar o App</a>
+      <a href="#problema" class="btn-outline-white">Saber Mais</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Ido<span>Care</span></div>
+  <p>Conectando corações. Transformando vidas.</p>
+  <p>Projeto UPX 1 · UniFacens Sorocaba · 2026</p>
+  <p style="margin-top:8px;font-size:11px;">Caio Kenzo · Enzo Valentim · Luis Filipe · Matheus Robert · Naiara Fioravanti · Victor Leite</p>
+  <div class="footer-ods">
+    <span class="ods-badge ods-3">ODS 3 · Saúde e Bem-Estar</span>
+    <span class="ods-badge ods-10">ODS 10 · Redução das Desigualdades</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
